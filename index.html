@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joke Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">JSON joke generator</p>
+      <h1>Joke Stream</h1>
+      <p class="subtitle">Fetch random jokes from a JSON API and render them instantly in the browser.</p>
+      <div class="actions">
+        <button id="jokeButton" class="primary-btn">Get a joke</button>
+        <p id="statusText" class="status">Ready to fetch.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="panel-head">
+        <h2>Latest joke</h2>
+        <span id="jokeCount" class="count">0 jokes loaded</span>
+      </div>
+
+      <article id="featuredJoke" class="featured-joke empty">
+        <p class="placeholder">Click the button to load your first joke.</p>
+      </article>
+
+      <section class="history-section">
+        <div class="panel-head compact">
+          <h2>Joke history</h2>
+          <button id="clearButton" class="ghost-btn" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

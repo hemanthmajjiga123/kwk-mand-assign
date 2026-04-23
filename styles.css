@@ -1,0 +1,249 @@
+:root {
+  --bg-1: #07111f;
+  --bg-2: #111b33;
+  --panel: rgba(10, 17, 34, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #f5f7ff;
+  --muted: #aab4d4;
+  --accent: #ffce4b;
+  --accent-2: #ff8a5b;
+  --shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 206, 75, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(255, 138, 91, 0.18), transparent 26%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 90%);
+}
+
+.shell {
+  width: min(1060px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0 3rem;
+}
+
+.hero {
+  margin-bottom: 1.4rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: 0.92;
+}
+
+.subtitle {
+  max-width: 48rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.primary-btn,
+.ghost-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.95rem 1.4rem;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #11131d;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(255, 138, 91, 0.24);
+}
+
+.ghost-btn {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.primary-btn:hover,
+.primary-btn:focus-visible,
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 206, 75, 0.6);
+  outline: none;
+}
+
+.primary-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  padding: 1.4rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-head.compact {
+  margin-bottom: 0.75rem;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.featured-joke,
+.history-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.featured-joke {
+  padding: 1.4rem;
+  min-height: 200px;
+}
+
+.featured-joke.empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.placeholder {
+  margin: 0;
+}
+
+.joke-setup {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.joke-punchline {
+  margin: 0;
+  color: #f6f0d3;
+  font-size: 1.08rem;
+}
+
+.history-section {
+  margin-top: 1.25rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.history-card {
+  padding: 1rem 1rem 1.1rem;
+}
+
+.history-label {
+  display: inline-flex;
+  margin-bottom: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 206, 75, 0.14);
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.history-setup {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+}
+
+.history-punchline {
+  margin: 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  color: #ffb1b1;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 1rem, 1060px);
+    padding-top: 1.6rem;
+  }
+
+  .panel {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+
+  .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .featured-joke {
+    min-height: 0;
+  }
+}
